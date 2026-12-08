@@ -193,9 +193,16 @@ a:hover {
 .pub {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-areas: "thumb body";
   gap: 30px;
   padding: 24px 0;
 }
+/* Named areas keep the text beside the figure even when a browser extension slips
+   its own element (an image-tool button, say) in after the thumbnail: that element
+   sits on the thumbnail instead of pushing the text into the next row. */
+.pub > .thumb { grid-area: thumb; }
+.pub > .pub-body { grid-area: body; }
+.pub > :not(.thumb):not(.pub-body) { grid-area: thumb; justify-self: start; align-self: start; z-index: 1; }
 .pub + .pub { border-top: 1px dashed var(--line); }
 
 .thumb {
@@ -414,8 +421,12 @@ a:hover {
   .profile { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 26px 0 24px; }
   .id-card {
     display: grid; grid-template-columns: 118px minmax(0, 1fr);
+    grid-template-areas: "photo text";
     gap: 20px; align-items: center; text-align: left;
   }
+  .id-card > .portrait { grid-area: photo; }
+  .id-card > .id-text { grid-area: text; }
+  .id-card > :not(.portrait):not(.id-text) { grid-area: photo; justify-self: start; align-self: start; z-index: 1; }
   .portrait { margin: 0 6px 6px 0; }
   .portrait::before { inset: 6px -6px -6px 6px; }
   .id-text { padding-right: 0; }
@@ -429,7 +440,7 @@ a:hover {
   .side-block + .side-block,
   .side-block:nth-child(3) { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 
-  .pub { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px 0; }
+  .pub { grid-template-columns: minmax(0, 1fr); grid-template-areas: "thumb" "body"; gap: 14px; padding: 22px 0; }
   .thumb { max-width: 340px; }
   .pub-title { font-size: 18.5px; }
 
